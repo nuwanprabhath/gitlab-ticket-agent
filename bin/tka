@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Wrapper so `tka` works from anywhere (install.sh links it into ~/.local/bin).
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m tka "$@"
